@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Эклектика | Одежда • Техника • Книги</title>
+  <!-- Font Awesome 6 для иконок -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ===== ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ И СБРОС ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #ffffff;
+      --surface: #f8f9fa;
+      --text: #1e1e2f;
+      --text-muted: #5a5a6e;
+      --primary: #0d6efd;
+      --primary-hover: #0b5ed7;
+      --accent: #ff6b35;
+      --border: #dee2e6;
+      --shadow: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02);
+      --card-bg: #ffffff;
+      --star-color: #f4b740;
+      --transition: 0.25s ease-in-out;
+    }
+
+    body.dark {
+      --bg: #121212;
+      --surface: #1e1e2f;
+      --text: #e9ecef;
+      --text-muted: #adb5bd;
+      --border: #343a40;
+      --card-bg: #1e1e2f;
+      --shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background var(--transition), color var(--transition);
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 10px;
+    }
+
+    /* ===== ШАПКА ===== */
+    header {
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid var(--border);
+      transition: background var(--transition);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 0.8rem 0;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .logo i {
+      font-size: 2rem;
+      color: var(--accent);
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    #contact {
+      margin-bottom: 50px;
+    }
+
+    .nav-menu a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      transition: color 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .nav-menu a:hover {
+      color: var(--primary);
+    }
+
+    .cta-btn {
+      background: var(--accent);
+      color: white !important;
+      padding: 0.6rem 1.5rem;
+      border-radius: 40px;
+      font-weight: 600;
+      box-shadow: 0 4px 10px rgba(255,107,53,0.3);
+      transition: all 0.2s;
+    }
+
+    .cta-btn:hover {
+      background: #e55a2b;
+      transform: scale(1.02);
+    }
+
+    .theme-toggle {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: var(--text);
+      background: var(--card-bg);
+      transition: 0.2s;
+      margin-left: 0.5rem;
+    }
+
+    /* ===== ГЛАВНЫЙ ЭКРАН ===== */
+    .hero {
+      background: linear-gradient(135deg, #0d6efd 0%, #3a0ca3 100%);
+      color: white;
+      padding: 4rem 0;
+      text-align: center;
+      border-radius: 0 0 40px 40px;
+      margin-bottom: 2rem;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      margin-bottom: 2rem;
+    }
+
+    /* ===== СЕКЦИИ ===== */
+    section {
+      margin: 4rem 0;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-left: 5px solid var(--accent);
+      padding-left: 1rem;
+    }
+
+    /* ПРЕИМУЩЕСТВА */
+    .advantages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      text-align: center;
+    }
+
+    .advantage-card {
+      background: var(--card-bg);
+      padding: 2rem 1rem;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s;
+    }
+
+    .advantage-card i {
+      font-size: 2.5rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    /* КАТАЛОГ (карточки товаров) */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .product-card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: all 0.25s;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border);
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 30px rgba(0,0,0,0.1);
+    }
+
+    .product-img {
+      height: 200px;
+      background: #e9ecef;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      background: linear-gradient(145deg, #dee2e6, #ced4da);
+      color: #495057;
+    }
+
+    .product-info {
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-info h3 {
+      margin-bottom: 0.3rem;
+    }
+
+    .price {
+      font-weight: bold;
+      color: var(--accent);
+      margin: 0.5rem 0;
+    }
+
+    .rating i {
+      color: var(--star-color);
+      font-size: 0.9rem;
+    }
+
+    /* ОТЗЫВЫ */
+    .reviews-slider {
+      display: flex;
+      gap: 1.5rem;
+      overflow-x: auto;
+      padding: 1rem 0.3rem;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+    }
+
+    .review-card {
+      min-width: 280px;
+      max-width: 320px;
+      background: var(--card-bg);
+      padding: 1.5rem;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      scroll-snap-align: start;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    /* ФОРМА */
+    .feedback-form {
+      background: var(--surface);
+      padding: 2rem;
+      border-radius: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    input, textarea {
+      padding: 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    button {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.9rem;
+      border-radius: 40px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    /* ПОДВАЛ */
+    footer {
+      background: var(--surface);
+      margin-top: auto;
+      padding: 2rem 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .social i {
+      font-size: 1.6rem;
+      margin: 0 0.7rem;
+      color: var(--text);
+      transition: 0.2s;
+    }
+
+    /* МОДАЛЬНОЕ ОКНО */
+    .modal {
+      display: none;
+      position: fixed;
+      top:0; left:0; width:100%; height:100%;
+      background: rgba(0,0,0,0.6);
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--surface);
+      padding: 2rem;
+      border-radius: 24px;
+      width: 90%;
+      max-width: 400px;
+      position: relative;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 15px; right: 20px;
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    @media (max-width: 640px) {
+      .header-inner {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .nav-menu {
+        gap: 1rem;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Шапка -->
+  <header>
+    <div class="container header-inner">
+      <div class="logo">
+        <i class="fas fa-store-alt"></i> Эклектика
+      </div>
+      <ul class="nav-menu">
+        <li><a href="#home"><i class="fas fa-home"></i> Главная</a></li>
+        <li><a href="#catalog"><i class="fas fa-th"></i> Каталог</a></li>
+        <li><a href="#reviews"><i class="fas fa-comment"></i> Отзывы</a></li>
+        <li><a href="#contact"><i class="fas fa-envelope"></i> Контакты</a></li>
+        <li><a href="#" class="cta-btn" id="modalTrigger"><i class="fas fa-shopping-cart"></i> Заказать</a></li>
+      </ul>
+      <button id="themeToggle" class="theme-toggle"><i class="fas fa-moon"></i></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Главный экран -->
+    <section id="home" class="hero">
+      <div class="container">
+        <h1>Стиль. Технологии. Знания.</h1>
+        <p>Одежда, гаджеты и книги в одном месте. Быстрая доставка и уникальные новинки.</p>
+        <button class="cta-btn" style="font-size:1.2rem; padding:0.8rem 2rem;" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">
+          <i class="fas fa-bolt"></i> Смотреть товары
+        </button>
+      </div>
+    </section>
+
+    <!-- О проекте / Преимущества -->
+    <section class="container">
+      <h2 class="section-title"><i class="fas fa-gem"></i> Почему мы</h2>
+      <div class="advantages-grid">
+        <div class="advantage-card"><i class="fas fa-truck-fast"></i><h3>Быстрая доставка</h3><p>От 1 дня по всей стране</p></div>
+        <div class="advantage-card"><i class="fas fa-shield-alt"></i><h3>Гарантия качества</h3><p>Оригинальные бренды</p></div>
+        <div class="advantage-card"><i class="fas fa-sync-alt"></i><h3>Лёгкий возврат</h3><p>30 дней без вопросов</p></div>
+        <div class="advantage-card"><i class="fas fa-headset"></i><h3>Поддержка 24/7</h3><p>Всегда на связи</p></div>
+      </div>
+    </section>
+
+    <!-- Каталог / Галерея товаров -->
+    <section id="catalog" class="container">
+      <h2 class="section-title"><i class="fas fa-tags"></i> Каталог</h2>
+      <div id="productContainer" class="catalog-grid">
+        <!-- JS заполнит карточки -->
+      </div>
+      <div style="text-align: center; margin-top: 2rem;">
+        <button id="loadMoreBtn" class="cta-btn" style="background: var(--primary);"><i class="fas fa-plus"></i> Показать еще</button>
+      </div>
+    </section>
+
+    <!-- Отзывы / Рейтинги -->
+    <section id="reviews" class="container">
+      <h2 class="section-title"><i class="fas fa-star"></i> Отзывы клиентов</h2>
+      <div class="reviews-slider" id="reviewSlider">
+        <div class="review-card"><i class="fas fa-quote-right"></i><p>“Отличный магазин! Книга пришла за 2 дня.”</p><div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><strong>Анна</strong></div>
+        <div class="review-card"><p>“Техника работает безупречно, рекомендую.”</p><div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i></div><strong>Игорь</strong></div>
+        <div class="review-card"><p>“Платье точно как на фото, ткань супер.”</p><div class="rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><strong>Марина</strong></div>
+      </div>
+    </section>
+
+    <!-- Форма обратной связи -->
+    <section id="contact" class="container">
+      <h2 class="section-title"><i class="fas fa-paper-plane"></i> Напишите нам</h2>
+      <form id="contactForm" class="feedback-form">
+        <input type="email" id="emailInput" placeholder="Ваш email *" required>
+        <input type="tel" id="phoneInput" placeholder="Телефон">
+        <textarea rows="4" id="messageInput" placeholder="Сообщение..." required></textarea>
+        <button type="submit"><i class="fas fa-check"></i> Отправить</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Подвал -->
+  <footer>
+    <div class="container">
+      <p>📍 Москва, ул. Примерная, 42</p>
+      <div class="social">
+        <a href="#"><i class="fab fa-telegram"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-vk"></i></a>
+      </div>
+      <p style="margin-top:1rem; color: var(--text-muted);">© 2026 Эклектика. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <!-- Модальное окно (форма заказа/авторизация) -->
+  <div id="orderModal" class="modal">
+    <div class="modal-content">
+      <button class="close-modal" id="closeModalBtn">&times;</button>
+      <h3><i class="fas fa-user-check"></i> Быстрый заказ</h3>
+      <form id="modalForm" style="display:flex; flex-direction:column; gap:1rem; margin-top:1rem;">
+        <input type="text" placeholder="Имя" required>
+        <input type="email" placeholder="Email" required>
+        <button type="submit" class="cta-btn">Оформить</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ---------- ТЕМНАЯ ТЕМА (localStorage) ----------
+      const body = document.body;
+      const themeBtn = document.getElementById('themeToggle');
+      const icon = themeBtn.querySelector('i');
+
+      function setTheme(isDark) {
+        if (isDark) {
+          body.classList.add('dark');
+          icon.className = 'fas fa-sun';
+          localStorage.setItem('theme', 'dark');
+        } else {
+          body.classList.remove('dark');
+          icon.className = 'fas fa-moon';
+          localStorage.setItem('theme', 'light');
+        }
+      }
+
+      // Инициализация темы
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'dark') setTheme(true);
+      else setTheme(false);
+
+      themeBtn.addEventListener('click', () => {
+        setTheme(!body.classList.contains('dark'));
+      });
+
+      // ---------- ДИНАМИЧЕСКИЙ КАТАЛОГ + КНОПКА "ПОКАЗАТЬ ЕЩЕ" ----------
+      const productContainer = document.getElementById('productContainer');
+      const loadMoreBtn = document.getElementById('loadMoreBtn');
+
+      // Базовые товары (одежда, техника, книги)
+      const baseProducts = [
+        { name: 'Платье "Элегия"', category: 'одежда', price: '5 990 ₽', icon: 'fas fa-tshirt', rating: 5 },
+        { name: 'Ноутбук ProMax', category: 'техника', price: '89 990 ₽', icon: 'fas fa-laptop', rating: 4 },
+        { name: 'Книга "Глубина"', category: 'книги', price: '890 ₽', icon: 'fas fa-book', rating: 5 },
+        { name: 'Кроссовки Urban', category: 'одежда', price: '7 200 ₽', icon: 'fas fa-shoe-prints', rating: 4 },
+        { name: 'Смарт-часы X', category: 'техника', price: '22 500 ₽', icon: 'fas fa-clock', rating: 5 },
+        { name: 'Роман "Эпоха"', category: 'книги', price: '1 190 ₽', icon: 'fas fa-book-open', rating: 4 },
+      ];
+
+      let productIndex = 0;
+      const productsPerLoad = 4;
+
+      function renderStars(rating) {
+        let starsHtml = '';
+        for (let i = 1; i <= 5; i++) {
+          starsHtml += i <= rating ? '<i class="fas fa-star"></i>' : '<i class="far fa-star"></i>';
+        }
+        return starsHtml;
+      }
+
+      function createProductCard(product) {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.innerHTML = `
+          <div class="product-img"><i class="${product.icon}"></i></div>
+          <div class="product-info">
+            <h3>${product.name}</h3>
+            <span class="price">${product.price}</span>
+            <div class="rating">${renderStars(product.rating)}</div>
+            <small style="color:var(--text-muted);">${product.category}</small>
+          </div>
+        `;
+        return card;
+      }
+
+      function loadMoreProducts() {
+        const remaining = baseProducts.length - productIndex;
+        if (remaining <= 0) {
+          loadMoreBtn.disabled = true;
+          loadMoreBtn.textContent = 'Все товары загружены';
+          return;
+        }
+        const count = Math.min(productsPerLoad, remaining);
+        for (let i = 0; i < count; i++) {
+          const product = baseProducts[productIndex];
+          productContainer.appendChild(createProductCard(product));
+          productIndex++;
+        }
+        if (productIndex >= baseProducts.length) {
+          loadMoreBtn.disabled = true;
+          loadMoreBtn.textContent = 'Все товары загружены';
+        }
+      }
+
+      // Первоначальная загрузка
+      loadMoreProducts();
+      loadMoreBtn.addEventListener('click', loadMoreProducts);
+
+      // ---------- ФОРМА ОБРАТНОЙ СВЯЗИ (валидация + console.log) ----------
+      const contactForm = document.getElementById('contactForm');
+      contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const email = document.getElementById('emailInput').value.trim();
+        const phone = document.getElementById('phoneInput').value.trim();
+        const message = document.getElementById('messageInput').value.trim();
+
+        // Простая валидация email
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+          alert('Пожалуйста, введите корректный email (например, user@example.com)');
+          return;
+        }
+
+        const formData = {
+          email: email,
+          phone: phone || 'не указан',
+          message: message,
+          timestamp: new Date().toISOString()
+        };
+
+        console.log('📨 Данные формы обратной связи:', formData);
+        alert('Спасибо! Данные выведены в консоль.');
+        contactForm.reset();
+      });
+
+      // ---------- МОДАЛЬНОЕ ОКНО (заказ) ----------
+      const modal = document.getElementById('orderModal');
+      const modalTrigger = document.getElementById('modalTrigger');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const modalForm = document.getElementById('modalForm');
+
+      modalTrigger.addEventListener('click', (e) => {
+        e.preventDefault();
+        modal.classList.add('active');
+      });
+
+      closeModalBtn.addEventListener('click', () => modal.classList.remove('active'));
+      window.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.remove('active');
+      });
+
+      modalForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inputs = modalForm.querySelectorAll('input');
+        const name = inputs[0].value.trim();
+        const email = inputs[1].value.trim();
+        if (!name || !email) {
+          alert('Заполните все поля модального окна');
+          return;
+        }
+        console.log('🛒 Быстрый заказ:', { name, email });
+        alert(`Заказ оформлен, ${name}! (см. консоль)`);
+        modal.classList.remove('active');
+        modalForm.reset();
+      });
+
+      // ---------- АНИМАЦИИ (плавная прокрутка для якорных ссылок уже встроена) ----------
+      // Дополнительно: hover-эффекты в CSS.
+    })();
+  </script>
+</body>
+</html>
